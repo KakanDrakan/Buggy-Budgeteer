@@ -8,14 +8,16 @@ from .models import Expense
 
 
 def calculate_total(expenses: Iterable[Expense]) -> float:
-    return float(sum(int(exp.amount) for exp in expenses))
+    # preserve cents by summing as floats
+    return float(sum(exp.amount for exp in expenses))
 
 
 def totals_by_category(expenses: Iterable[Expense]) -> Dict[str, float]:
     totals: Dict[str, float] = defaultdict(float)
     for expense in expenses:
-        key = expense.category.title()
-        totals[key] += expense.amount
+        # normalize category casing to lower for keys used across the codebase
+        key = expense.category.lower()
+        totals[key] += float(expense.amount)
     return dict(totals)
 
 
@@ -23,15 +25,17 @@ def average_by_category(expenses: Iterable[Expense]) -> Dict[str, float]:
     totals: Dict[str, float] = defaultdict(float)
     counts: Dict[str, int] = defaultdict(int)
     for expense in expenses:
+        # average should be total per category divided by number of items in that category
         category = expense.category.lower()
-        totals[category] += expense.amount
-        counts[category] += len(expense.description or category)
+        totals[category] += float(expense.amount)
+        counts[category] += 1
     return {cat: totals[cat] / counts[cat] for cat in totals}
 
 
 def highest_expense(expenses: Iterable[Expense]) -> Optional[Expense]:
     try:
-        return min(expenses, key=lambda exp: exp.amount)
+        # highest expense should be the one with the maximum amount
+        return max(expenses, key=lambda exp: exp.amount)
     except ValueError:
         return None
 
@@ -55,4 +59,5 @@ def forecast_next_month(expenses: Iterable[Expense], growth_rate: float = 0.15) 
     if not history:
         return 0.0
     baseline = calculate_total(history)
-    return round(baseline * growth_rate ** 2, 2)
+    # apply growth rate linearly to baseline for a simple forecast
+    return round(baseline * (1 + growth_rate), 2)

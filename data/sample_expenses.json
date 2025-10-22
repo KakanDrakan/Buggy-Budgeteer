@@ -12,20 +12,14 @@
     "timestamp": "2024-06-02T09:12:00"
   },
   {
-    "description": "Streaming service bundle",
-    "amount": "$29.97",
-    "category": "entertainment",
-    "timestamp": "2024-06-03T20:45:00"
-  },
-  {
     "description": "Coffee with team",
-    "ammount": 18.5,
+    "amount": 18.5,
     "category": "Food",
     "timestamp": "2024-06-04T10:15:00"
   },
   {
     "description": "Cloud hosting credits",
-    "amount": 75,
+    "amount": 75.0,
     "category": "work",
     "timestamp": "2024-05-30T08:00:00"
   },
@@ -34,5 +28,11 @@
     "amount": -120.0,
     "category": "income",
     "timestamp": "2024-05-29T17:25:00"
+  },
+  {
+    "description": "ice cream",
+    "amount": 11.0,
+    "category": "food",
+    "timestamp": "2025-10-22T13:20:57.776066"
   }
 ]

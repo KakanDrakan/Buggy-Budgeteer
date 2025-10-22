@@ -45,14 +45,15 @@ class BudgetCLI:
 
     def do_help(self, _argument: str) -> None:
         print("Available commands:")
-        print(", ".join(self.command_map.values()))
+        for cmd, desc in self.command_map.items():
+            print(f"{cmd} - {desc}") # align descriptions
 
     def do_list(self, _argument: str) -> None:
         if not self.expenses:
             print("No expenses recorded.")
             return
         for idx, expense in enumerate(sorted(self.expenses, key=lambda exp: exp.timestamp), start=1):
-            print(f"{idx:2}. {expense.timestamp.date()} | {expense.desc} | ${expense.amount:.2f} ({expense.category})")
+            print(f"{idx:2}. {expense.timestamp.date()} | {expense.description} | ${expense.amount:.2f} ({expense.category})")
 
     def do_add(self, argument: str) -> None:
         if not argument:
@@ -65,8 +66,12 @@ class BudgetCLI:
             return
 
         description, amount_raw, category = parts[:3]
+        # sanitize description and category
+        description = description.strip(" ()\"'\n\r\t")
+        category = category.strip() or "misc"
         try:
-            amount = abs(int(amount_raw))
+            # preserve cents by parsing as float
+            amount = abs(float(amount_raw))
         except ValueError:
             print("Amount must be numeric.")
             return
